@@ -1,0 +1,979 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    margin:0;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-family:'Segoe UI',sans-serif;
+
+    overflow-x:hidden;
+
+    background:
+
+    linear-gradient(
+
+        rgba(255,228,239,.82),
+
+        rgba(244,216,255,.82)
+
+    ),
+
+    url("./img/candy.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+}
+
+/* ==========================================
+   FOTO DE FUNDO
+========================================== */
+
+
+
+
+/* Escurece levemente para facilitar leitura */
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            rgba(255,245,250,.55),
+
+            rgba(248,228,255,.55)
+
+        );
+
+}
+
+/* ==========================================
+   PARTÍCULAS
+========================================== */
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:-15;
+
+}
+
+/* ==========================================
+   TELA INICIAL
+========================================== */
+
+#intro{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:5;
+
+}
+
+/* ==========================================
+   ENVELOPE
+========================================== */
+
+#envelope{
+
+    width:270px;
+
+    height:190px;
+
+    background:white;
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.20);
+
+    animation:pulse 2s infinite;
+
+}
+
+#envelope:hover{
+
+    transform:
+
+        scale(1.06)
+
+        rotate(-1deg);
+
+}
+
+.front{
+
+    font-size:75px;
+
+}
+
+.text{
+
+    margin-top:12px;
+
+    font-size:20px;
+
+    color:#d63384;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   CARTA
+========================================== */
+
+.hidden{
+
+    display:none;
+
+}
+
+#letter{
+
+    position:relative;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+    z-index:6;
+
+}
+
+.card{
+
+    width:100%;
+
+    max-width:500px;
+
+    padding:35px;
+
+    border-radius:28px;
+
+    background:
+
+        rgba(255,255,255,.75);
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:
+
+        0 20px 70px rgba(0,0,0,.18);
+/* FOTO DA CANDY */
+
+.photo-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:25px;
+
+}
+
+.photo{
+
+    width:180px;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:22px;
+
+    border:6px solid white;
+
+    box-shadow:
+
+        0 15px 40px rgba(0,0,0,.20);
+
+    transition:.4s;
+
+}
+
+.photo:hover{
+
+    transform:
+
+        scale(1.04)
+
+        rotate(-2deg);
+
+}
+}
+
+.card h1{
+
+    text-align:center;
+
+    color:#d63384;
+
+    margin-bottom:25px;
+
+    font-size:32px;
+
+}
+
+#typing{
+
+    white-space:pre-line;
+
+    color:#5a3a50;
+
+    line-height:1.9;
+
+    font-size:18px;
+
+    min-height:260px;
+
+}
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+.buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+.buttons button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    transition:.30s;
+
+    letter-spacing:.5px;
+
+    background:linear-gradient(
+        45deg,
+        #ff4d88,
+        #ff7eb3
+    );
+
+    box-shadow:
+        0 10px 20px rgba(255,90,150,.30);
+
+}
+
+.buttons button:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    box-shadow:
+        0 18px 30px rgba(255,90,150,.40);
+
+}
+
+.buttons button:active{
+
+    transform:scale(.97);
+
+}
+
+/* Cores individuais */
+
+#love{
+
+    background:linear-gradient(
+        45deg,
+        #ff1744,
+        #ff5c8a
+    );
+
+}
+
+#hug{
+
+    background:linear-gradient(
+        45deg,
+        #ff66cc,
+        #ff99dd
+    );
+
+}
+
+#care{
+
+    background:linear-gradient(
+        45deg,
+        #9c27b0,
+        #ce5cff
+    );
+
+}
+
+#surprise{
+
+    background:linear-gradient(
+        45deg,
+        #ff9800,
+        #ffcc33
+    );
+
+}
+
+/* ==========================================
+   MENSAGEM
+========================================== */
+
+#message{
+
+    margin-top:25px;
+
+    min-height:40px;
+
+    text-align:center;
+
+    color:#d63384;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================
+   CORAÇÕES
+========================================== */
+
+.heart{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    z-index:9999;
+
+    animation:heartFloat 3s linear forwards;
+
+}
+
+/* ==========================================
+   ESTRELAS
+========================================== */
+
+.star{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    z-index:9998;
+
+    animation:starFade 2s linear forwards;
+
+}
+
+/* ==========================================
+   PÉTALAS
+========================================== */
+
+.petal{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    z-index:9997;
+
+    animation:petalFall 8s linear forwards;
+
+}
+
+/* ==========================================
+   ANIMAÇÕES
+========================================== */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes heartFloat{
+
+    0%{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-380px)
+
+            rotate(360deg)
+
+            scale(2);
+
+    }
+
+}
+
+@keyframes starFade{
+
+    0%{
+
+        opacity:1;
+
+        transform:scale(.3);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:scale(2.5);
+
+    }
+
+}
+
+@keyframes petalFall{
+
+    from{
+
+        transform:
+            translateY(-100px)
+            rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+/* ==========================================
+   BRILHO SUAVE DO CARTÃO
+========================================== */
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120%;
+
+    left:-60%;
+
+    width:220%;
+
+    height:220%;
+
+    background:
+
+    linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.30),
+
+        transparent
+
+    );
+
+    transform:rotate(25deg);
+
+    animation:shineMove 8s infinite linear;
+
+    pointer-events:none;
+
+}
+
+@keyframes shineMove{
+
+    from{
+
+        transform:
+
+            translateX(-100%)
+
+            rotate(25deg);
+
+    }
+
+    to{
+
+        transform:
+
+            translateX(100%)
+
+            rotate(25deg);
+
+    }
+
+}
+
+/* ==========================================
+   TRANSIÇÕES
+========================================== */
+
+button,
+.card,
+#envelope{
+
+    transition:
+
+        .35s ease;
+
+}
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media(max-width:900px){
+
+.card{
+
+    max-width:92%;
+
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+
+    padding:20px;
+
+}
+
+#envelope{
+
+    width:220px;
+
+    height:165px;
+
+}
+
+.front{
+
+    font-size:58px;
+
+}
+
+.text{
+
+    font-size:18px;
+
+}
+
+.card{
+
+    padding:25px;
+
+    border-radius:22px;
+
+}
+
+.card h1{
+
+    font-size:25px;
+
+}
+
+#typing{
+
+    font-size:16px;
+
+    line-height:1.8;
+
+}
+
+.buttons button{
+
+    padding:14px;
+
+    font-size:15px;
+
+}
+
+#message{
+
+    font-size:17px;
+
+}
+
+}
+
+/* ==========================================
+   SCROLL
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ffe7f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff73ab;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff4d88;
+
+}
+
+/* ==========================================
+   SELEÇÃO
+========================================== */
+
+::selection{
+
+    background:#ff8db8;
+
+    color:white;
+
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+a{
+
+    color:#d63384;
+
+    text-decoration:none;
+
+}
+
+a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ==========================================
+   SOMBRAS EXTRAS
+========================================== */
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 25px 70px rgba(0,0,0,.22);
+
+}
+
+#envelope:hover{
+
+    box-shadow:
+
+        0 25px 70px rgba(255,90,150,.35);
+
+}
+
+/* ==========================================
+   EFEITO DE FADE
+========================================== */
+
+.fade{
+
+    animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+.photo-frame{
+
+    width:220px;
+
+    margin:0 auto 30px;
+
+    background:white;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+    transform:rotate(-3deg);
+
+    transition:.4s;
+
+}
+
+.photo-frame:hover{
+
+    transform:
+
+        rotate(0deg)
+
+        scale(1.05);
+
+}
+
+.photo{
+
+    width:100%;
+
+    border-radius:8px;
+
+    display:block;
+
+}
+
+.photo-frame span{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:10px;
+
+    color:#777;
+
+    font-style:italic;
+
+}
+button{
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+button::after{
+
+content:"";
+
+position:absolute;
+
+width:20px;
+
+height:20px;
+
+background:white;
+
+border-radius:50%;
+
+opacity:0;
+
+transform:scale(0);
+
+transition:.5s;
+
+}
+
+button:active::after{
+
+opacity:.4;
+
+transform:scale(15);
+
+}
+.gallery{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+gap:12px;
+
+margin-top:30px;
+
+}
+
+.gallery img{
+
+width:100%;
+
+border-radius:15px;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.08);
+
+}
+/* ==========================================
+   FIM DO STYLE
+========================================== */
